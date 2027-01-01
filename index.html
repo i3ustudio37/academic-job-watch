@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="大專教師徵聘資訊、每日搜尋摘要、資格提醒及完整搜尋報告。">
+  <title>Academic Job Watch — 每日教職情報</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,500&family=Source+Serif+4:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <div class="site-shell" id="top">
+    <header class="site-header">
+      <a href="#top" class="wordmark" aria-label="Academic Job Watch 首頁"><span class="wordmark-icon" aria-hidden="true">A<span class="wordmark-slash">/</span></span><span>ACADEMIC<br>JOB WATCH</span></a>
+      <nav aria-label="主要導覽" class="site-nav">
+        <a href="#today">今日摘要</a><a href="#jobs">職缺追蹤</a><a href="#reports">每日報告</a><a href="#rules">搜尋規則</a>
+      </nav>
+      <span class="header-date" id="header-date">DAILY EDITION</span>
+    </header>
+    <main id="main">
+      <section id="today" class="hero section-outer" aria-labelledby="hero-heading">
+        <div class="hero-meta">
+          <span class="meta-label">ISSUE <span id="hero-issue">—</span> / FACULTY INTELLIGENCE</span>
+          <span class="meta-label" id="hero-date-label">最新搜尋報告</span>
+        </div>
+        <div class="hero-layout">
+          <div class="hero-title-block">
+            <div class="hero-rule" aria-hidden="true"><span class="hero-square"></span></div>
+            <h1 id="hero-heading"><span class="hero-serif">Daily</span><br><span class="hero-serif hero-italic">Report.</span></h1>
+            <div class="issue-date" id="hero-date-visual">—</div>
+            <p class="hero-subtitle" id="hero-subtitle">載入最新搜尋摘要…</p>
+            <div class="hero-actions">
+              <button type="button" id="read-full" class="button button-primary">閱讀完整報告 <span aria-hidden="true">↗</span></button>
+              <button type="button" id="read-summary" class="button button-outline">閱讀每日摘要 <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+          <div class="hero-summary">
+            <div class="summary-heading"><span class="meta-label">EDITOR'S BRIEF</span><span class="meta-label" id="digest-type">每日摘要</span></div>
+            <h2>今日重點<span aria-hidden="true">.</span></h2>
+            <ol id="hero-highlights" class="highlights">
+              <li class="loading">正在讀取每日摘要…</li>
+            </ol>
+            <p class="digest-footnote">摘要依每日報告編寫；職缺是否符合資格仍以各校審查為準。</p>
+          </div>
+        </div>
+      </section>
+      <section class="priority-band section-outer" aria-labelledby="priority-heading">
+        <div class="priority-label"><span class="meta-label meta-label-light">TIME SENSITIVE</span><h2 id="priority-heading">近日截止<span class="priority-period">.</span></h2></div>
+        <div id="priority-list" class="priority-list"><p>正在核對日期…</p></div>
+      </section>
+      <section id="jobs" class="section-outer content-section" aria-labelledby="jobs-heading">
+        <div class="section-header">
+          <div><span class="meta-label">01 / OPPORTUNITIES</span><h2 id="jobs-heading" class="section-title">職缺追蹤<span class="section-period">.</span></h2></div>
+          <p class="section-description">由搜尋總表同步更新。契合評級與硬性資格分開判讀。</p>
+        </div>
+        <div class="filters">
+          <label class="visually-hidden" for="search">搜尋學校、系所</label>
+          <input id="search" type="search" placeholder="搜尋學校、系所…" autocomplete="off">
+          <label class="visually-hidden" for="level">契合評級</label>
+          <select id="level" aria-label="契合評級"><option value="">全部評級</option><option value="A">A 級</option><option value="B">B 級</option><option value="C">C 級</option></select>
+          <label class="visually-hidden" for="sort">排序方式</label>
+          <select id="sort" aria-label="排序方式"><option value="deadline">截止日優先</option><option value="new">最新發現</option><option value="grade">契合度優先</option></select>
+        </div>
+        <div id="job-list" class="job-grid" aria-live="polite"></div>
+        <p id="jobs-empty" class="empty-state" hidden>沒有符合篩選條件的職缺。</p>
+      </section>
+      <section id="reports" class="section-outer content-section" aria-labelledby="reports-heading">
+        <div class="section-header">
+          <div><span class="meta-label">02 / ARCHIVE</span><h2 id="reports-heading" class="section-title"><span class="latin-serif">The Archive.</span><br>每日報告</h2></div>
+          <p class="section-description">依日期閱讀摘要與完整查核內容；每日新增一份獨立摘要。</p>
+        </div>
+        <div id="report-list" class="report-list" aria-live="polite"></div>
+      </section>
+      <section id="rules" class="section-outer content-section" aria-labelledby="rules-heading">
+        <div class="section-header rule-section-header">
+          <div><span class="meta-label">03 / METHODOLOGY</span><h2 id="rules-heading" class="section-title">搜尋方法<span class="section-period">.</span></h2></div>
+          <button id="rules-button" type="button" class="button button-outline">閱讀搜尋規則 <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="methodology-note">搜尋標準以儲存庫中的規則文件為準；已核實的公告事實、暫定評分及待確認的應徵資格均保留原始標示。網站不推斷個人實際投遞狀態。</p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-top"><span class="wordmark-footer">ACADEMIC<br>JOB WATCH.</span><span class="footer-source">SOURCE / GITHUB<br>BUILD / GITHUB PAGES</span></div>
+      <div class="footer-bottom"><span id="build-time">讀取資料中…</span><span id="freshness">最新報告：—</span><a href="#top">返回頂部 ↑</a></div>
+    </footer>
+  </div>
+  <dialog id="detail-dialog" aria-labelledby="dialog-title">
+    <div class="dialog-header"><div><span class="meta-label" id="dialog-meta">ARCHIVE</span><h2 id="dialog-title">詳細內容</h2></div><button id="dialog-close" class="dialog-close" type="button" aria-label="關閉視窗">✕</button></div>
+    <div id="dialog-content" class="dialog-body"></div>
+  </dialog>
+  <div id="fatal-error" class="site-error" role="alert" hidden>資料載入失敗。請稍後重新整理頁面，或確認 GitHub Pages 部署狀態。</div>
+</body>
+</html>
